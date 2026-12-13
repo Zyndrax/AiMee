@@ -13,7 +13,7 @@ async function mount() {
     const {Live2DModel,cubism5Ready,Cubism5ModelSettings}=await import('@naari3/pixi-live2d-display');
     Live2DModel.registerTicker(Ticker);
     const app=new Application();
-    await app.init({canvas,backgroundAlpha:0,antialias:true,resolution:Math.min(devicePixelRatio,2),autoDensity:true,resizeTo:stage,preference:'webgl'});
+    await app.init({canvas,backgroundAlpha:0,antialias:true,resolution:1,autoDensity:true,resizeTo:stage,preference:'webgl'});
     Assets.setPreferences({preferWorkers:false,preferCreateImageBitmap:false});
     const modelUrl='/model/AiMee.model3.json?v='+Date.now();
     status.textContent='Initializing the character engine…';
