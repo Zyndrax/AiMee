@@ -1,0 +1,9 @@
+{
+  "name": "aimee-project", "version": "0.1.0", "private": true,
+  "scripts": {
+    "setup": "npm --prefix companion ci && npm --prefix companion run tasklane:setup",
+    "start": "npm --prefix companion start",
+    "desktop": "npm --prefix companion run desktop",
+    "test": "npm --prefix companion test && npm --prefix companion run tasklane:test"
+  }
+}

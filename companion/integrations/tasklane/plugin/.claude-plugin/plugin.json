@@ -1,0 +1,7 @@
+{
+  "name": "tasklane",
+  "version": "0.1.0",
+  "description": "Manage your Discord projects and tasks from Claude through the Tasklane MCP connector, with a skill for good project-management habits.",
+  "author": { "name": "Tasklane" },
+  "keywords": ["project-management", "discord", "tasks", "mcp"]
+}

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+release/
+dist/
+__pycache__/
+*.pyc
+*.log
+.python-deps/
+companion/public/live2d.bundle.js

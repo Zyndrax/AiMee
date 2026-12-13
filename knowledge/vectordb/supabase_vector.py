@@ -200,8 +200,8 @@ class SupabaseVectorDB:
             return inserted_ids
         except Exception as e:
             logger.error(f"Error adding embeddings: {e}")
-            # Return dummy IDs as fallback
-            return ids or [f"dummy-id-{i}" for i in range(len(embeddings))]
+            # Propagate failure rather than inventing IDs.
+            raise RuntimeError("Embedding insertion failed; no IDs were created") from e
     
     async def search_embeddings(
         self,
@@ -266,15 +266,7 @@ class SupabaseVectorDB:
             return search_results
         except Exception as e:
             logger.error(f"Error searching embeddings: {e}")
-            # Return dummy results as fallback
-            return [
-                {
-                    "content": f"Dummy content {i}",
-                    "metadata": {"dummy": "metadata"},
-                    "similarity": 0.9 - (i * 0.1),
-                }
-                for i in range(min(limit, 5))
-            ]
+            raise RuntimeError("Embedding search failed") from e
     
     async def delete_embeddings(self, ids: List[str]) -> bool:
         """
@@ -343,13 +335,7 @@ class SupabaseVectorDB:
             }
         except Exception as e:
             logger.error(f"Error getting embedding: {e}")
-            # Return a dummy result as fallback
-            return {
-                "id": id,
-                "content": f"Dummy content for {id}",
-                "metadata": {"dummy": "metadata"},
-                "embedding": [0.1] * 10,  # Shortened for brevity
-            }
+            raise RuntimeError("Embedding lookup failed") from e
     
     async def update_embedding_metadata(self, id: str, metadata: Dict[str, Any]) -> bool:
         """
@@ -416,8 +402,8 @@ class SupabaseVectorDB:
             return result[0]['count']
         except Exception as e:
             logger.error(f"Error counting embeddings: {e}")
-            # Return a dummy count as fallback
-            return 42
+            # Propagate failure rather than inventing a count.
+            raise RuntimeError("Embedding count failed") from e
     
     async def close(self) -> None:
         """

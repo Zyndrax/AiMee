@@ -1,0 +1,62 @@
+[
+  {
+    "repo": "pbakaus/impeccable",
+    "path": ".agents/skills/impeccable",
+    "success": true,
+    "output": "Installed impeccable to C:\\Users\\Aimee/.codex\\skills\\impeccable"
+  },
+  {
+    "repo": "Nutlope/hallmark",
+    "path": "skills/hallmark",
+    "success": true,
+    "output": "Installed hallmark to C:\\Users\\Aimee/.codex\\skills\\hallmark"
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/context-engineering",
+    "success": true,
+    "output": "Installed context-engineering to C:\\Users\\Aimee/.codex\\skills\\context-engineering"
+  },
+  {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail",
+    "success": true,
+    "output": "Installed ponytail to C:\\Users\\Aimee/.codex\\skills\\ponytail"
+  },
+  {
+    "repo": "morluto/rea",
+    "path": ".agents/skills/reverse-engineer-anything",
+    "success": true,
+    "output": "Installed reverse-engineer-anything to C:\\Users\\Aimee/.codex\\skills\\reverse-engineer-anything"
+  },
+  {
+    "repo": "affaan-m/ECC",
+    "path": "skills/agent-harness-construction",
+    "success": true,
+    "output": "Installed agent-harness-construction to C:\\Users\\Aimee/.codex\\skills\\agent-harness-construction"
+  },
+  {
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/code-review",
+    "success": true,
+    "output": "Installed code-review to C:\\Users\\Aimee/.codex\\skills\\code-review"
+  },
+  {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-ux-pro-max",
+    "success": true,
+    "output": "Installed ui-ux-pro-max to C:\\Users\\Aimee/.codex\\skills\\ui-ux-pro-max"
+  },
+  {
+    "repo": "AgriciDaniel/claude-seo",
+    "path": "skills/seo-agentic",
+    "success": true,
+    "output": "Installed seo-agentic to C:\\Users\\Aimee/.codex\\skills\\seo-agentic"
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/analytics",
+    "success": true,
+    "output": "Installed analytics to C:\\Users\\Aimee/.codex\\skills\\analytics"
+  }
+]

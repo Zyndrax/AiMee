@@ -1,146 +1,39 @@
-# AiMee: AI Memory and Knowledge Management System
+# AiMee
 
-AiMee is an advanced AI memory and knowledge management system designed to enhance AI applications with persistent memory and knowledge retrieval capabilities.
+AiMee is a personal AI companion with a DeepSeek personality core, a concurrent agent fleet, persistent Supabase memory, a Live2D character, and an embedded Tasklane project board. This branch extends the existing Aimee repository; its original Python modules are preserved.
 
-## Features
+## Run the companion
 
-- **Vector Database Integration**: Store and retrieve information using semantic similarity with Supabase.
-- **Knowledge Base Management**: Organize knowledge in namespaces and collections.
-- **Connector System**: Import knowledge from various sources like files, APIs, and databases.
-- **Embedding Models**: Support for multiple embedding models from providers like Deepseek, Replicate, OpenAI, and Anthropic.
-- **Async Support**: Built with asyncio for efficient concurrent operations.
-- **Extensible Architecture**: Easily add new vector databases, embedding models, and connectors.
+Requires Node.js 24.17 or newer.
 
-## Setup
-
-### Prerequisites
-
-- Python 3.9+
-- Supabase account
-- Deepseek API key (or Replicate, OpenAI, Anthropic)
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Zyndrax/AiMee.git
-   cd AiMee
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Create a `.env` file based on `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Edit the `.env` file with your API keys and configuration.
-
-### Setting up Supabase
-
-AiMee uses Supabase with the pgvector extension for vector storage. You can set up the required tables automatically:
-
-```bash
-python scripts/setup_supabase.py
+```powershell
+npm run setup
+# Configure companion/.env locally; see companion/.env.example.
+npm start
 ```
 
-This script will:
-- Enable the pgvector extension
-- Create the embeddings table
-- Set up the necessary indexes for similarity search
+Open http://127.0.0.1:4317. Use `npm run desktop` for the desktop window and `npm test` for both companion and Tasklane tests.
 
-## Using AiMee with Deepseek
+- [Setup and credentials](companion/docs/SETUP.md)
+- [Architecture and current limits](companion/docs/ARCHITECTURE.md)
+- [Aimee personality provenance](companion/docs/personality-provenance.md)
+- [Android design draft](companion/docs/ANDROID_DESIGN_DRAFT.md)
+- [Original Python library documentation](docs/legacy-python-library.md)
 
-AiMee is configured to use Deepseek embeddings by default. Make sure you have a Deepseek API key and add it to your `.env` file:
+## Implemented
 
-```
-DEEPSEEK_API_KEY=your-deepseek-api-key
-EMBEDDING_PROVIDER=deepseek
-EMBEDDING_MODEL=deepseek-ai/deepseek-embedding-v1
-```
+- DeepSeek chat with Aimee-inspired style and real tools for delegation, memory, workflows, and projects.
+- Three concurrent, cancellable workers with DeepSeek/OpenAI/Ollama routing.
+- Supabase core memory with a local SQLite cache, durable sync outbox, scoped device credentials, RLS, and deletion propagation.
+- Mk6 Live2D integration, expressions, idle animation, and approximate speech-driven mouth movement. Private model/runtime assets are imported locally and excluded from Git/installers.
+- Tasklane services, projects, tasks, and project-to-worker execution. Completed worker drafts move to review.
+- One Discord bot client for companion chat, Tasklane commands, opted-in owner voice, and an exact-author history importer.
+- ElevenLabs synthesis/Scribe transcription, with optional local speech services.
+- Daily proactive research while the service runs, when a search key and schedule are configured.
+- Electron desktop shell and Windows/macOS/Linux packaging targets.
 
-## Using AiMee with Replicate
+## Current limits
 
-To use Replicate for embeddings, update your `.env` file:
+This is an early development build, not a complete Color/Dot/Echo replacement. Discord requires a valid bot token and live validation. ElevenLabs requires access to the selected voice; the supplied voice ID returned voice_not_found during verification. Creative MCP is installed separately and requires account sign-in/new session. Android implementation, signed macOS/Linux releases, computer control, distributed worker leases, vector recall, and isolated executable plugin activation remain future work. Learning currently means memories and reusable worker recipes, not model-weight training.
 
-```
-REPLICATE_API_KEY=your-replicate-api-key
-EMBEDDING_PROVIDER=replicate
-EMBEDDING_MODEL=owner/model:version
-```
-
-## Example Usage
-
-Run the example script to see AiMee in action:
-
-```bash
-python examples/knowledge_base_example.py
-```
-
-This will:
-1. Set up the Supabase tables
-2. Initialize the knowledge base
-3. Create a file connector
-4. Load a sample text file
-5. Perform a semantic search
-6. Clean up the data
-
-## Code Example
-
-```python
-import asyncio
-from knowledge.knowledge_base import KnowledgeBase
-from knowledge.connectors.file_connector import FileConnector
-
-async def main():
-    # Initialize the knowledge base
-    kb = KnowledgeBase(
-        namespace="my_namespace",
-        vector_db_provider="supabase",
-        embedding_provider="deepseek",
-        embedding_model="deepseek-ai/deepseek-embedding-v1",
-    )
-    
-    # Initialize the knowledge base
-    await kb.initialize()
-    
-    # Create a file connector
-    file_connector = FileConnector(
-        knowledge_base=kb,
-        chunk_size=1000,
-        chunk_overlap=200,
-    )
-    
-    # Load a file
-    ids = await file_connector.load_file("path/to/file.txt")
-    
-    # Search for knowledge
-    results = await kb.search_knowledge("your search query")
-    
-    # Process results
-    for result in results:
-        print(f"Content: {result['text']}")
-        print(f"Score: {result['score']}")
-        print(f"Metadata: {result['metadata']}")
-    
-    # Clean up
-    await kb.close()
-
-if __name__ == "__main__":
-    asyncio.run(main())
-```
-
-## Adding New Embedding Providers
-
-AiMee is designed to be extensible. To add a new embedding provider:
-
-1. Create a new file in the `mcp/` directory (e.g., `mcp/new_provider/embeddings.py`)
-2. Implement the embedding class with `embed_documents` and `embed_query` methods
-3. Update the `EmbeddingsFactory` in `mcp/embeddings_factory.py` to include your new provider
-
-## License
-
-MIT 
+Secrets, private archives, model assets, runtime binaries, and generated releases are excluded from source control. Existing Python knowledge modules are legacy code and are not used as the companion runtime.

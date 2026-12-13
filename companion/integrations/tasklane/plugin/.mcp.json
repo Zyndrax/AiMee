@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tasklane": {
+      "type": "http",
+      "url": "https://YOUR-DOMAIN.example/mcp",
+      "headers": { "Authorization": "Bearer ${TASKLANE_TOKEN}" }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "skills": [
+      "skills/animate-expo/SKILL.md",
+      "skills/animate/SKILL.md",
+      "skills/animation-performance/SKILL.md",
+      "skills/animation-vocabulary/SKILL.md",
+      "skills/apple-design/SKILL.md",
+      "skills/ask-emil/SKILL.md",
+      "skills/ask-sonner/SKILL.md",
+      "skills/break-ui/SKILL.md",
+      "skills/choreograph/SKILL.md",
+      "skills/emil-design-eng/SKILL.md",
+      "skills/find-animation-opportunities/SKILL.md",
+      "skills/fix-layout-shift/SKILL.md",
+      "skills/gestures/SKILL.md",
+      "skills/improve-animations/SKILL.md",
+      "skills/interrupt-ui/SKILL.md",
+      "skills/learn-taste/SKILL.md",
+      "skills/mobile-native/SKILL.md",
+      "skills/pick-ui-library/SKILL.md",
+      "skills/prototype/SKILL.md",
+      "skills/remove-animations/SKILL.md",
+      "skills/review-animations/SKILL.md",
+      "skills/write-swift/SKILL.md"
+    ]
+  },
+  {
+    "repo": "Leonxlnx/taste-skill",
+    "ref": "main",
+    "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "skills": [
+      "skills/taste-skill/SKILL.md"
+    ]
+  },
+  {
+    "repo": "ryanthedev/design-for-ai",
+    "ref": "main",
+    "sha": "37d7ae63d1afa45eb57ec90bc246cef6dd60c033",
+    "skills": [
+      "skills/clarify/SKILL.md",
+      "skills/data-viz/SKILL.md",
+      "skills/prototype/SKILL.md",
+      "skills/usability/SKILL.md"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "skills": [
+      "skills/composition-patterns/SKILL.md",
+      "skills/deploy-to-vercel/SKILL.md",
+      "skills/react-best-practices/SKILL.md",
+      "skills/react-native-skills/SKILL.md",
+      "skills/react-view-transitions/SKILL.md",
+      "skills/vercel-cli-with-tokens/SKILL.md",
+      "skills/vercel-optimize/SKILL.md",
+      "skills/web-design-guidelines/SKILL.md",
+      "skills/writing-guidelines/SKILL.md"
+    ]
+  },
+  {
+    "repo": "jakubkrehel/make-interfaces-feel-better",
+    "ref": "main",
+    "sha": "10f53d8368fdb7c28c3116ce33dc337d29a3e034",
+    "skills": [
+      "skills/make-interfaces-feel-better/SKILL.md"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "ref": "main",
+    "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "skills": [
+      "skills/academy-guide/SKILL.md",
+      "skills/algorithmic-art/SKILL.md",
+      "skills/brand-guidelines/SKILL.md",
+      "skills/canvas-design/SKILL.md",
+      "skills/claude-api/SKILL.md",
+      "skills/discernment-nudge/SKILL.md",
+      "skills/doc-coauthoring/SKILL.md",
+      "skills/docx/SKILL.md",
+      "skills/frontend-design/SKILL.md",
+      "skills/internal-comms/SKILL.md",
+      "skills/mcp-builder/SKILL.md",
+      "skills/pdf/SKILL.md",
+      "skills/pptx/SKILL.md",
+      "skills/skill-creator/SKILL.md",
+      "skills/slack-gif-creator/SKILL.md",
+      "skills/theme-factory/SKILL.md",
+      "skills/web-artifacts-builder/SKILL.md",
+      "skills/webapp-testing/SKILL.md",
+      "skills/xlsx/SKILL.md",
+      "template/SKILL.md"
+    ]
+  }
+]

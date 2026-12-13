@@ -1,0 +1,11 @@
+{
+  "name": "tasklane",
+  "owner": { "name": "Tasklane" },
+  "plugins": [
+    {
+      "name": "tasklane",
+      "source": "./plugin",
+      "description": "Tasklane project management for Discord: MCP connector plus a project-management skill."
+    }
+  ]
+}

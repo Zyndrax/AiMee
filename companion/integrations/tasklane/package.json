@@ -1,0 +1,33 @@
+{
+  "name": "tasklane",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A general-purpose project management bot for Discord, with DM alerts, premium tiers, a web dashboard and an MCP connector for AI assistants.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --disable-warning=ExperimentalWarning dist/index.js",
+    "dev": "tsx --disable-warning=ExperimentalWarning src/index.ts",
+    "register-commands": "tsx --disable-warning=ExperimentalWarning src/bot/register.ts",
+    "test": "node --disable-warning=ExperimentalWarning --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "discord.js": "^14.28.1",
+    "express": "^5.3.0",
+    "stripe": "^23.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
